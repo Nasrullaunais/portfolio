@@ -1,0 +1,32 @@
+{
+  "active_plan": "/home/nasrulla/All Files/Projects/Portfolio/.sisyphus/plans/portfolio.md",
+  "started_at": "2026-04-20T18:35:35.305Z",
+  "session_ids": [
+    "ses_253da08b8ffe8m94fFWru79NoX"
+  ],
+  "session_origins": {
+    "ses_253da08b8ffe8m94fFWru79NoX": "direct"
+  },
+  "plan_name": "portfolio",
+  "agent": "atlas",
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "**Next.js Project Scaffold**",
+      "session_id": "ses_253d103beffeBMKBK4uhLRgTa4",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-20T18:43:15.053Z"
+    },
+    "todo:7": {
+      "task_key": "todo:7",
+      "task_label": "7",
+      "task_title": "**Nav Component**",
+      "session_id": "ses_253c91214ffeT7zP6q3lG7PovA",
+      "agent": "Sisyphus-Junior",
+      "category": "visual-engineering",
+      "updated_at": "2026-04-20T18:49:21.855Z"
+    }
+  }
+}
