@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  margin-top: var(--space-2xl);
 }
 
 @media (max-width: 1024px) {
@@ -59,7 +60,7 @@
 }
 
 .thumbnailImage {
-  object-fit: cover;
+  object-fit: contain;
   transition: opacity var(--transition-base);
 }
 

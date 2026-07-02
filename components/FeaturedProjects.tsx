@@ -8,17 +8,14 @@ import styles from './FeaturedProjects.module.css'
 interface MediaGalleryProps {
   mediaPath: string
   projectId: string
+  screenshots: string[]
 }
 
-function MediaGallery({ mediaPath, projectId }: MediaGalleryProps) {
+function MediaGallery({ mediaPath, projectId, screenshots }: MediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  const media = [
-    { type: 'image' as const, src: `${mediaPath}/1.png` },
-    { type: 'image' as const, src: `${mediaPath}/2.png` },
-    { type: 'image' as const, src: `${mediaPath}/3.png` },
-  ]
+  const media = screenshots.map(src => ({ type: 'image' as const, src }))
 
   const scrollTo = useCallback((index: number) => {
     const container = scrollRef.current
@@ -207,7 +204,7 @@ function FeaturedCard({ project }: { project: typeof featuredProjects[number] })
           </div>
         </div>
 
-        <MediaGallery mediaPath={project.mediaPath} projectId={project.id} />
+        <MediaGallery mediaPath={project.mediaPath} projectId={project.id} screenshots={project.screenshots} />
       </div>
     </motion.article>
   )

@@ -15,6 +15,7 @@ export interface Project {
   featured: boolean
   bullets: string[]
   mediaPath: string
+  screenshots: string[]
 }
 
 export const projects: Project[] = [
@@ -37,6 +38,7 @@ export const projects: Project[] = [
       'Designed normalized PostgreSQL schema for venue availability, pricing tiers, and user roles',
     ],
     mediaPath: '/media/turfTap',
+    screenshots: [],
   },
   {
     id: 'prayer-times-lk',
@@ -56,6 +58,11 @@ export const projects: Project[] = [
       'Developed and integrated 4 interactive Home Screen Widgets using Jetpack Glance, increasing user retention and daily engagement',
     ],
     mediaPath: '/media/prayer-times-lk',
+    screenshots: [
+      '/media/prayer-times-lk/screenshots/Screenshot_2026-04-21-06-28-10-860_me.thanish.prayers.jpg',
+      '/media/prayer-times-lk/screenshots/Screenshot_2026-04-21-06-28-31-886_me.thanish.prayers.jpg',
+      '/media/prayer-times-lk/screenshots/Screenshot_2026-04-21-06-28-40-536_me.thanish.prayers.jpg',
+    ],
   },
   {
     id: 'linkLanka',
@@ -75,6 +82,7 @@ export const projects: Project[] = [
       'Built media processing pipelines to handle voice note compression and document OCR extraction, passing sanitized inputs to the translation engine',
     ],
     mediaPath: '/media/linkLanka',
+    screenshots: [],
   },
   {
     id: 'music-store',
@@ -90,6 +98,13 @@ export const projects: Project[] = [
     featured: false,
     bullets: [],
     mediaPath: '/media/music-store',
+    screenshots: [
+      '/media/music-store/screenshots/Home-page.png',
+      '/media/music-store/screenshots/Login.png',
+      '/media/music-store/screenshots/Admin-dashboard.png',
+      '/media/music-store/screenshots/Banning-user.png',
+      '/media/music-store/screenshots/Ticket-page.png',
+    ],
   },
   {
     id: 'prayer-times-gui',
@@ -105,6 +120,7 @@ export const projects: Project[] = [
     featured: false,
     bullets: [],
     mediaPath: '/media/prayer-times-gui',
+    screenshots: [],
   },
   {
     id: 'hospital-management',
@@ -120,6 +136,7 @@ export const projects: Project[] = [
     featured: false,
     bullets: [],
     mediaPath: '/media/hospital-management',
+    screenshots: [],
   },
 ]
 
