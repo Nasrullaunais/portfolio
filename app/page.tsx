@@ -1,9 +1,11 @@
 import { Nav } from '@/components/Nav'
 import Hero from '@/components/Hero'
+import ProofStrip from '@/components/ProofStrip'
 import FeaturedProjects from '@/components/FeaturedProjects'
 import { ProjectGrid } from '@/components/ProjectGrid'
 import { Skills } from '@/components/Skills'
 import OpenSource from '@/components/OpenSource'
+import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
@@ -12,28 +14,22 @@ export default function Home() {
 
       <main>
         <Hero />
+        <ProofStrip />
 
-        <section id="projects" style={{ padding: '80px 24px' }}>
-          <div className="container">
-            <FeaturedProjects />
-            <ProjectGrid />
-          </div>
+        <section id="projects" className="container" style={{ padding: '96px 24px 0' }}>
+          <FeaturedProjects />
+          <ProjectGrid />
         </section>
 
-        <Skills />
+        <section id="skills" className="container" style={{ padding: '0 24px' }}>
+          <Skills />
+        </section>
 
-        <OpenSource />
+        <section id="open-source" className="container" style={{ padding: '0 24px' }}>
+          <OpenSource />
+        </section>
 
-        <footer id="contact" style={{ padding: '80px 24px', borderTop: '1px solid var(--border)' }}>
-          <div className="container" style={{ textAlign: 'center' }}>
-            <p style={{ marginBottom: '24px', fontSize: '1.125rem' }}>
-              Looking for an internship where I can contribute to serious products. Let&apos;s chat.
-            </p>
-            <a href="mailto:nasrullaunais@gmail.com" style={{ fontSize: '1.25rem', fontWeight: 600 }}>
-              nasrullaunais@gmail.com
-            </a>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   )

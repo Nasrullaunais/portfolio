@@ -1,13 +1,40 @@
-<!--
-  OG Image Placeholder — Replace with actual 1200x630 PNG/JPG image.
-  Recommended: Use Next.js og image generation or create with Figma/Canva.
-  Place real file at: /public/og-image.png
--->
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0a0a0a"/>
-  <rect x="40" y="40" width="1120" height="550" rx="16" fill="#111111" stroke="#27272a" stroke-width="2"/>
-  <text x="600" y="260" font-family="sans-serif" font-size="72" font-weight="800" fill="#e4e4e7" text-anchor="middle">Nasrulla Unais</text>
-  <text x="600" y="340" font-family="sans-serif" font-size="28" fill="#a1a1aa" text-anchor="middle">Full-stack Engineer</text>
-  <rect x="520" y="380" width="160" height="4" rx="2" fill="#3b82f6"/>
-  <text x="600" y="440" font-family="sans-serif" font-size="20" fill="#71717a" text-anchor="middle">nasrullaunais.dev</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#d4ff4f" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0e0d0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#d4ff4f"/>
+      <stop offset="100%" stop-color="#d4ff4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0e0d0b"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+
+  <!-- Left accent block -->
+  <rect x="80" y="80" width="14" height="14" fill="#d4ff4f"/>
+
+  <!-- Eyebrow -->
+  <text x="80" y="160" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="18" font-weight="500" fill="#a8d638" letter-spacing="3">NASRULLA UNAIS · PORTFOLIO</text>
+
+  <!-- Name -->
+  <text x="80" y="280" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="92" font-weight="800" fill="#f5f1e8" letter-spacing="-3">Nasrulla</text>
+  <text x="80" y="380" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="92" font-weight="800" fill="#f5f1e8" letter-spacing="-3">Unais</text>
+
+  <!-- Lime underline -->
+  <rect x="80" y="396" width="350" height="6" fill="url(#r)" rx="3"/>
+
+  <!-- Subtitle -->
+  <text x="80" y="460" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="22" font-weight="400" fill="#b8b2a5">Backend systems · Android · Agentic tooling</text>
+
+  <!-- Stats row -->
+  <line x1="80" y1="520" x2="1120" y2="520" stroke="#2a2723" stroke-width="1"/>
+
+  <text x="80" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">14+ RELEASES</text>
+  <text x="290" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">3 MERGED PRs</text>
+  <text x="460" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">SLIIT · 2027</text>
+  <text x="660" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">nasrullaunais.dev</text>
+
+  <text x="1120" y="600" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" fill="#797264" text-anchor="end">nasrullaunais@gmail.com</text>
 </svg>
