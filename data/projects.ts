@@ -88,9 +88,9 @@ export const projects: Project[] = [
     id: 'music-store',
     title: 'Music Store',
     slug: 'music-store',
-    description: 'Desktop Music Store Application',
-    summary: 'Cross-platform desktop music store built with Tauri, React, and Node.js backend.',
-    tags: ['Tauri', 'React', 'Node.js'],
+    description: 'Web Music Store Application',
+    summary: 'Web-based music store built with ReactJS on the frontend and Spring Boot on the backend.',
+    tags: ['React', 'Spring Boot'],
     links: {
       github: 'https://github.com/Nasrullaunais/music-store-app',
       demo: '#',
