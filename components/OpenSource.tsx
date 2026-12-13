@@ -12,7 +12,7 @@ const PATCH_CONTEXT: Record<string, { label: string; lines: string[] }> = {
       '- Unescaped LDAP user and group filters let "*" match other users\' groups and trailing "\\" crash login.',
       '- Removed unsafe "\\*" to "*" rewrite in LdapUtils so literal backslash-asterisk usernames cannot match wildcards.',
       '+ Unified RFC 4515 escaping in LdapUtils.escapeFilterValue() across user search, posixGroup memberUid, and groupOfNames DNs.',
-      '+ Added OpenLDAP tests for "*", "\\", unbalanced parentheses ")eve(", and comma-escaped DNs (fixes #9717 and #9708).',
+      '+ Added 9 OpenLDAP regression tests for "*", "\\", unbalanced parentheses ")eve(", and comma-escaped DNs (closed 3 issues).',
     ],
   },
   'hyprland-appsearch': {

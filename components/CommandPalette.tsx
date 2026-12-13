@@ -98,11 +98,22 @@ export function CommandPalette({
 
     const navItems: CommandItem[] = [
       {
+        id: 'nav-experience',
+        group: 'Sections',
+        title: 'Jump to Experience',
+        hint: 'Genexo AI, Contract Software Developer (Aug 2026 - Present)',
+        keywords: 'experience work genexo ai angular spring boot react lgtm grafana loki tempo mimir cicd docker nginx',
+        run: () => {
+          onClose()
+          document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })
+        },
+      },
+      {
         id: 'nav-work',
         group: 'Sections',
         title: 'Jump to Selected work',
         hint: `All ${projects.length} builds and filters`,
-        keywords: 'work projects portfolio ballerina',
+        keywords: 'work projects portfolio ballerina carelanka turftap linklanka',
         run: () => {
           onClose()
           document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
@@ -112,8 +123,8 @@ export function CommandPalette({
         id: 'nav-stack',
         group: 'Sections',
         title: 'Jump to Technical stack and education',
-        hint: 'Languages, Ballerina, frameworks, AWS, SLIIT GPA',
-        keywords: 'skills stack tech education gpa sliit aws ballerina mysql openldap opentelemetry',
+        hint: 'Languages, frameworks, LGTM monitoring, databases, SLIIT GPA',
+        keywords: 'skills stack tech education gpa sliit aws angular react dotnet flutter rabbitmq liquibase grafana loki tempo mimir ballerina mysql openldap opentelemetry',
         run: () => {
           onClose()
           document.getElementById('stack')?.scrollIntoView({ behavior: 'smooth' })

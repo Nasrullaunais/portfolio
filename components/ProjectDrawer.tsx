@@ -28,6 +28,7 @@ export function ProjectDrawer({
   const [selectedArchStep, setSelectedArchStep] = useState(0)
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
   const [drawerRaceRun, setDrawerRaceRun] = useState(false)
+  const [drawerDispatchApproved, setDrawerDispatchApproved] = useState(false)
   const [drawerOffline, setDrawerOffline] = useState(false)
   const [balTraceMode, setBalTraceMode] = useState<BallerinaTraceMode>('book')
 
@@ -45,6 +46,7 @@ export function ProjectDrawer({
     setSelectedArchStep(0)
     setLightboxIdx(null)
     setDrawerRaceRun(false)
+    setDrawerDispatchApproved(false)
     setDrawerOffline(false)
     setBalTraceMode('book')
   }, [projectId])
@@ -294,6 +296,34 @@ export function ProjectDrawer({
                                 [tx-B] rows_affected = 0 -&gt; 409 Conflict -&gt; double booking blocked
                               </code>
                             </>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {project.id === 'carelanka' && (
+                      <div className={styles.sandboxBox}>
+                        <div className={styles.sandboxHeader}>
+                          <span>Human-in-the-loop dispatch trace</span>
+                          <button
+                            type="button"
+                            className={styles.sandboxBtn}
+                            onClick={() => setDrawerDispatchApproved((prev) => !prev)}
+                          >
+                            {drawerDispatchApproved ? 'Reset proposal' : 'Approve AMB-04'}
+                          </button>
+                        </div>
+                        <div className={styles.sandboxCode}>
+                          <code>[gemini-agent] read-only lookup -&gt; AMB-04 (4m), AMB-02 (7m), AMB-07 (busy)</code>
+                          <code>[rules] verified AMB-04 idle; blocked AMB-07 (already on patient)</code>
+                          {drawerDispatchApproved ? (
+                            <code className={styles.traceOk}>
+                              [api/.NET 8] re-checked rules + concurrency lock -&gt; AMB-04 dispatched, audit saved
+                            </code>
+                          ) : (
+                            <code className={styles.traceMeta}>
+                              [pending] proposal queued in React console; waiting for duty manager sign-off
+                            </code>
                           )}
                         </div>
                       </div>

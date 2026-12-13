@@ -597,6 +597,91 @@
   color: var(--ink-muted);
 }
 
+.dispatchList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dispatchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.dispatchRowConfirmed {
+  border-color: var(--emerald);
+  background-color: #f4fbf8;
+}
+
+.dispatchRowBlocked {
+  opacity: 0.72;
+}
+
+.dispatchUnit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dispatchCode {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--ink);
+  color: #f7f6f2;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.dispatchMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.dispatchDetail {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+.dispatchBadge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dispatchBadgeRank {
+  background-color: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+.dispatchBadgeOk {
+  background-color: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.dispatchBadgeMuted {
+  background-color: var(--well);
+  color: var(--ink-muted);
+}
+
 @media (max-width: 560px) {
   .pipelineTrack,
   .studioGrid,

@@ -23,7 +23,7 @@ export const ossEntries: OssEntry[] = [
     period: 'Nov 2026',
     status: 'merged',
     description:
-      'Fixed unescaped LDAP user and group search filters where wildcard usernames matched other users\' groups and trailing backslashes crashed login. Unified RFC 4515 filter escaping across user and group lookups and added OpenLDAP regression tests.',
+      'Fixed a security bug in LDAP login where unescaped usernames let a user named "*" get every group\'s permissions and trailing backslashes crashed login. Added RFC 4515 filter escaping across user and group lookups, closed 3 issues, and added 9 OpenLDAP regression tests.',
   },
   {
     id: 'hyprland-appsearch',

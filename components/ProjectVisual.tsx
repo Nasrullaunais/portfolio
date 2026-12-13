@@ -49,11 +49,36 @@ const BALLERINA_NODES = [
   },
 ]
 
+const CARELANKA_UNITS = [
+  {
+    code: 'AMB-04',
+    eta: '4 min',
+    distance: '1.8 km',
+    status: 'Ranked #1',
+    detail: 'Nearest idle crew, passes fixed dispatch rules',
+  },
+  {
+    code: 'AMB-02',
+    eta: '7 min',
+    distance: '3.4 km',
+    status: 'Ranked #2',
+    detail: 'Standby backup unit near Colombo 07',
+  },
+  {
+    code: 'AMB-07',
+    eta: 'On call',
+    distance: 'Locked',
+    status: 'Rule blocked',
+    detail: 'Already reached patient, never pulled away',
+  },
+]
+
 export function ProjectVisual({ project, compact = false }: ProjectVisualProps) {
   const prefersReducedMotion = useReducedMotion()
   const stageRef = useRef<HTMLDivElement>(null)
   const [hoveredPhone, setHoveredPhone] = useState<number>(1)
   const [offlineMode, setOfflineMode] = useState(false)
+  const [dispatchApproved, setDispatchApproved] = useState(false)
   const [activePipeIdx, setActivePipeIdx] = useState(0)
   const [activeBalIdx, setActiveBalIdx] = useState(0)
   const [balPinned, setBalPinned] = useState(false)
@@ -164,6 +189,74 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
         <div className={styles.studioTraceBar}>
           <span className={styles.studioTraceDot} aria-hidden="true" />
           <code className={styles.studioTraceText}>{activeNode.trace}</code>
+        </div>
+      </div>
+    )
+  }
+
+  if (project.architectureKind === 'carelanka') {
+    return (
+      <div
+        className={`${styles.stage} ${styles.stageBlueprint} ${compact ? styles.stageCompact : ''}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.blueprintHeader}>
+          <span className={styles.blueprintTitle}>Gemini dispatch helper</span>
+          <button
+            type="button"
+            className={`${styles.toggleChip} ${
+              dispatchApproved ? styles.toggleChipOnline : styles.toggleChipWarn
+            }`}
+            onClick={(e) => {
+              e.stopPropagation()
+              setDispatchApproved((prev) => !prev)
+            }}
+          >
+            <span className={styles.toggleDot} aria-hidden="true" />
+            {dispatchApproved ? 'Manager approved AMB-04' : 'Awaiting human approval'}
+          </button>
+        </div>
+
+        <div className={styles.dispatchList}>
+          {CARELANKA_UNITS.map((unit, idx) => {
+            const isSelected = idx === 0
+            const isBlocked = idx === 2
+            return (
+              <div
+                key={unit.code}
+                className={`${styles.dispatchRow} ${
+                  isSelected && dispatchApproved ? styles.dispatchRowConfirmed : ''
+                } ${isBlocked ? styles.dispatchRowBlocked : ''}`}
+              >
+                <div className={styles.dispatchUnit}>
+                  <code className={styles.dispatchCode}>{unit.code}</code>
+                  <div>
+                    <div className={styles.dispatchMeta}>
+                      <span>{unit.eta}</span>
+                      <span>{unit.distance}</span>
+                    </div>
+                    <div className={styles.dispatchDetail}>{unit.detail}</div>
+                  </div>
+                </div>
+                <span
+                  className={`${styles.dispatchBadge} ${
+                    isSelected && dispatchApproved
+                      ? styles.dispatchBadgeOk
+                      : isBlocked
+                        ? styles.dispatchBadgeMuted
+                        : styles.dispatchBadgeRank
+                  }`}
+                >
+                  {isSelected && dispatchApproved ? 'Dispatched' : unit.status}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className={styles.blueprintFooter}>
+          <span className={styles.statusPillOk}>Read-only AI, human sign-off</span>
+          <span className={styles.statusPillNeutral}>k6 load + ZAP security tested</span>
         </div>
       </div>
     )

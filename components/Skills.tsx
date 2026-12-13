@@ -29,7 +29,7 @@ export function Skills({ onSelectProject }: SkillsProps) {
         <div className={styles.header} data-trace="stack-header">
           <h2 className={styles.heading}>Technical stack and background</h2>
           <p className={styles.lede}>
-            Tools I build and ship with across backend services, Android apps, cloud setup, and AI workflows. Select any highlighted skill to jump to the projects that use it.
+            Tools I build and ship with across backend services, frontend apps, monitoring, cloud setup, and AI workflows. Select any highlighted skill to jump to the projects that use it.
           </p>
         </div>
 

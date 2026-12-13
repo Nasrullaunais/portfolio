@@ -22,26 +22,31 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nasrulla.app'),
-  title: 'Nasrulla Unais | Full-Stack, Android, and AI Systems',
+  title: 'Nasrulla Unais | Software Engineer',
   description:
-    'Portfolio of Nasrulla Unais, Software Engineering undergraduate at SLIIT building full-stack web systems, Android applications, and AI workflows.',
+    'Portfolio of Nasrulla Unais, Contract Software Developer at Genexo AI and Software Engineering student at SLIIT working across backend, frontend, deployment, and monitoring.',
   keywords: [
     'Nasrulla Unais',
     'Software Engineer',
+    'Genexo AI',
     'Full-Stack Developer',
     'Spring Boot',
+    'Angular',
+    'React',
+    'Next.js',
+    '.NET 8',
+    'Flutter',
     'Ballerina',
     'WSO2',
     'Kotlin',
-    'Jetpack Compose',
-    'Next.js',
+    'Grafana',
     'SLIIT',
   ],
   authors: [{ name: 'Nasrulla Unais' }],
   openGraph: {
-    title: 'Nasrulla Unais | Full-Stack, Android, and AI Systems',
+    title: 'Nasrulla Unais | Software Engineer',
     description:
-      'Software Engineering undergraduate at SLIIT building full-stack web systems, Android applications, and AI workflows.',
+      'Contract Software Developer at Genexo AI working across backend, frontend, deployment, and monitoring on a multi-service platform.',
     type: 'website',
     url: 'https://nasrulla.app',
     siteName: 'Nasrulla Unais',
@@ -56,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nasrulla Unais | Full-Stack, Android, and AI Systems',
+    title: 'Nasrulla Unais | Software Engineer',
     description:
-      'Software Engineering undergraduate at SLIIT building full-stack web systems, Android applications, and AI workflows.',
+      'Contract Software Developer at Genexo AI working across backend, frontend, deployment, and monitoring on a multi-service platform.',
   },
   robots: { index: true, follow: true },
 }

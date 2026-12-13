@@ -207,6 +207,7 @@ function buildTraceGeometry(mainEl: HTMLElement): TraceGeometry | null {
   if (width < 280 || height < 400) return null
 
   const ledger = measureBox(mainEl.querySelector('[data-trace="ledger"]'), mainEl)
+  const experienceHeader = measureBox(mainEl.querySelector('[data-trace="experience-header"]'), mainEl)
   const workHeader = measureBox(mainEl.querySelector('[data-trace="work-header"]'), mainEl)
   const flagships = Array.from(mainEl.querySelectorAll('[data-trace="flagship"]'))
     .map((el) => measureBox(el, mainEl))
@@ -244,6 +245,9 @@ function buildTraceGeometry(mainEl: HTMLElement): TraceGeometry | null {
     ]
 
     nodes.push({ id: 'origin', x: railX, y: startY, tone: 'cobalt', kind: 'origin' })
+    if (experienceHeader) {
+      nodes.push({ id: 'experience', x: railX, y: experienceHeader.top + 16, tone: 'cobalt', kind: 'waypoint' })
+    }
     if (workHeader) {
       nodes.push({ id: 'work', x: railX, y: workHeader.top + 16, tone: 'cobalt', kind: 'waypoint' })
     }
@@ -310,6 +314,10 @@ function buildTraceGeometry(mainEl: HTMLElement): TraceGeometry | null {
   ]
 
   nodes.push({ id: 'origin', x: originX, y: originY, tone: 'cobalt', kind: 'origin' })
+
+  if (experienceHeader) {
+    nodes.push({ id: 'experience-entry', x: xLeft, y: experienceHeader.top + 22, tone: 'cobalt', kind: 'waypoint' })
+  }
 
   if (workHeader) {
     nodes.push({ id: 'work-entry', x: xLeft, y: workHeader.top + 22, tone: 'cobalt', kind: 'waypoint' })

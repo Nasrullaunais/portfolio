@@ -6,6 +6,7 @@ import { profile } from '@/data/profile'
 import styles from './Nav.module.css'
 
 const NAV_ITEMS = [
+  { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'work', label: 'Work', href: '#work' },
   { id: 'stack', label: 'Stack', href: '#stack' },
   { id: 'open-source', label: 'Open source', href: '#open-source' },
@@ -19,7 +20,7 @@ interface NavProps {
 export function Nav({ onOpenCommand }: NavProps) {
   const prefersReducedMotion = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
-  const [activeId, setActiveId] = useState<string>('work')
+  const [activeId, setActiveId] = useState<string>('experience')
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const { scrollYProgress } = useScroll()
@@ -41,7 +42,7 @@ export function Nav({ onOpenCommand }: NavProps) {
       }
 
       const offset = window.scrollY + 220
-      let current = 'work'
+      let current = 'experience'
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id)
         if (el && el.offsetTop <= offset) {

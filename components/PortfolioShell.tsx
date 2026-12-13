@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Nav } from './Nav'
 import { Hero } from './Hero'
 import { FactLedger } from './FactLedger'
+import { Experience } from './Experience'
 import { WorkShowcase } from './WorkShowcase'
 import { Skills } from './Skills'
 import { OpenSource } from './OpenSource'
@@ -36,6 +37,7 @@ export function PortfolioShell() {
           <ScrollTrace containerRef={mainRef} />
           <Hero onSelectProject={setSelectedProjectId} />
           <FactLedger />
+          <Experience />
           <WorkShowcase onSelectProject={setSelectedProjectId} />
           <Skills onSelectProject={setSelectedProjectId} />
           <OpenSource />

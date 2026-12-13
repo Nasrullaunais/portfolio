@@ -2,6 +2,7 @@ export type ProjectCategory = 'backend' | 'mobile' | 'ai'
 
 export type ArchitectureKind =
   | 'turftap'
+  | 'carelanka'
   | 'prayer-times-lk'
   | 'study-room-booking'
   | 'linklanka'
@@ -94,6 +95,45 @@ export const projects: Project[] = [
       { label: 'Spring Boot API', detail: 'Checks version stamp with optimistic lock', tag: 'Lock' },
       { label: 'PayHere IPG', detail: 'Processes payment and posts signed webhook', tag: 'Payment' },
       { label: 'PostgreSQL', detail: 'Confirms slot or releases expired hold', tag: 'Data' },
+    ],
+  },
+  {
+    id: 'carelanka',
+    title: 'CareLanka',
+    slug: 'carelanka',
+    subtitle: 'Hospital emergency and ambulance dispatch system',
+    status: 'Team of 4',
+    year: '2026',
+    categories: ['backend', 'ai', 'mobile'],
+    featured: true,
+    summary:
+      'Emergency and ambulance module for a connected hospital platform, combining live ambulance tracking, concurrency-safe manual dispatch, and a Gemini-powered dispatch helper where a person makes the final call.',
+    problem:
+      'Hospital emergency teams juggle incoming patient calls, ambulance locations, and concurrent dispatcher actions across separate tools, risking double-assigned crews or slow handovers.',
+    approach:
+      'Built the emergency and ambulance module across a .NET 8 API, React web console, Flutter mobile app, and PostgreSQL, paired with a read-only Gemini dispatch agent that ranks ambulances by driving time for human approval.',
+    tags: ['.NET 8', 'React', 'Flutter', 'PostgreSQL', 'Gemini', 'k6', 'OWASP ZAP'],
+    proofPoints: [
+      'Concurrency-safe manual dispatch with live ambulance location tracking',
+      'Gemini dispatch agent ranks ambulances by driving time for human sign-off',
+    ],
+    links: {
+      github: 'https://github.com/Nasrullaunais/carelanka',
+    },
+    highlights: [
+      'Built patient emergency call intake, ambulance register, live location tracking, and manual dispatch that stays correct when several staff act at once.',
+      'Added a Gemini-powered dispatch agent that ranks ambulances by driving time while keeping a person in charge of the final approval.',
+      'Enforced fixed dispatch rules before showing a suggestion and again on approval, with rule-based fallback if the AI service is down.',
+      'Wrote automated API, web, mobile, k6 load, and OWASP ZAP security tests across the emergency workflow.',
+    ],
+    screenshots: [],
+    architectureKind: 'carelanka',
+    architectureTitle: 'Emergency call intake, AI ranking, and human-approved dispatch',
+    architectureSteps: [
+      { label: 'Patient & crew apps', detail: 'Flutter mobile intake and live GPS pings', tag: 'Mobile' },
+      { label: '.NET 8 API', detail: 'Validates state and guards concurrent dispatch writes', tag: 'API' },
+      { label: 'Gemini agent', detail: 'Read-only lookups rank ambulances by driving time', tag: 'AI' },
+      { label: 'Duty manager', detail: 'Reviews ranked list in React and confirms dispatch', tag: 'Approval' },
     ],
   },
   {
