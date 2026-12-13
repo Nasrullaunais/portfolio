@@ -1,124 +1,132 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { profile } from '@/data/profile'
 import styles from './Footer.module.css'
 
-const SOCIALS = [
-  {
-    label: 'GitHub',
-    handle: 'Nasrullaunais',
-    href: 'https://github.com/Nasrullaunais',
-  },
-  {
-    label: 'LinkedIn',
-    handle: 'nasrulla-unais',
-    href: 'https://linkedin.com/in/nasrulla-unais',
-  },
-  {
-    label: 'Email',
-    handle: 'nasrullaunais@gmail.com',
-    href: 'mailto:nasrullaunais@gmail.com',
-  },
-]
+function formatColomboTime(date: Date): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Colombo',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date)
+}
 
-export default function Footer() {
+export function Footer() {
   const prefersReducedMotion = useReducedMotion()
+  const [copied, setCopied] = useState(false)
+  const [localTime, setLocalTime] = useState<string>('')
+
+  useEffect(() => {
+    setLocalTime(formatColomboTime(new Date()))
+    const timer = setInterval(() => {
+      setLocalTime(formatColomboTime(new Date()))
+    }, 30000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = profile.links.email
+    }
+  }
 
   return (
     <footer id="contact" className={styles.footer}>
-      <div className={styles.inner}>
+      <div className="container">
         <motion.div
-          className={styles.headline}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-          whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className={styles.studioCard}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="eyebrow eyebrow--accent">GET IN TOUCH</span>
-          <h2 className={styles.title}>
-            Looking for an engineer who can <span className={styles.titleAccent}>ship on day one</span>?
-          </h2>
-          <p className={styles.lede}>
-            Internship roles, summer 2026 · open to backend, mobile, or full-stack teams.
-          </p>
-        </motion.div>
+          <div className={styles.topGrid}>
+            <div className={styles.ctaCol}>
+              <h2 className={styles.heading}>Let&apos;s build something solid together.</h2>
+              <p className={styles.sub}>
+                Reach out directly by email for engineering collaborations, projects, or roles.
+              </p>
 
-        <div className={styles.grid}>
-          <a
-            href="mailto:nasrullaunais@gmail.com"
-            className={`${styles.card} ${styles.cardPrimary}`}
-          >
-            <span className={styles.cardLabel}>
-              <span className={styles.cardDot} aria-hidden="true" />
-              EMAIL · PREFERRED
-            </span>
-            <span className={styles.cardValue}>nasrullaunais@gmail.com</span>
-            <span className={styles.cardAction}>
-              Send a message
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </span>
-          </a>
-
-          <div className={`${styles.card} ${styles.cardSocials}`}>
-            <span className={styles.cardLabel}>
-              <span className={styles.cardDot} aria-hidden="true" />
-              ELSEWHERE
-            </span>
-            <div className={styles.socialList}>
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith('http') ? '_blank' : undefined}
-                  rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className={styles.socialRow}
-                >
-                  <span className={styles.socialLabel}>{s.label}</span>
-                  <span className={styles.socialHandle}>{s.handle}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.socialArrow} aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
+              <div className={styles.actionRow}>
+                <a href={profile.links.email} className="btn btnPrimary">
+                  Email {profile.email}
                 </a>
-              ))}
+                <button
+                  type="button"
+                  className={styles.copyBtn}
+                  onClick={copyEmail}
+                >
+                  {copied ? 'Email copied' : 'Copy email'}
+                </button>
+                <a
+                  href={profile.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.copyBtn}
+                >
+                  Download CV
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.metaCol}>
+              <div className={styles.metaGroup}>
+                <span className={styles.metaLabel}>Profiles</span>
+                <div className={styles.linkList}>
+                  <a
+                    href={profile.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.darkLink}
+                  >
+                    <span>GitHub</span>
+                    <span>Nasrullaunais</span>
+                  </a>
+                  <a
+                    href={profile.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.darkLink}
+                  >
+                    <span>LinkedIn</span>
+                    <span>nasrulla-unais</span>
+                  </a>
+                  <a href={profile.links.email} className={styles.darkLink}>
+                    <span>Email</span>
+                    <span>{profile.email}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className={styles.clockRow}>
+                <div>
+                  <span className={styles.metaLabel}>Location</span>
+                  <div className={styles.clockVal}>{profile.location}</div>
+                </div>
+                <div>
+                  <span className={styles.metaLabel}>Local time</span>
+                  <div className={styles.clockVal}>
+                    {localTime ? `${localTime} (UTC+5:30)` : 'UTC+5:30'}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className={`${styles.card} ${styles.cardStatus}`}>
-            <span className={styles.cardLabel}>
-              <span className={styles.cardDot} aria-hidden="true" />
-              CURRENTLY
-            </span>
-            <span className={styles.statusLine}>
-              <span className={styles.statusRow}>
-                <span className={styles.statusKey}>FOCUS</span>
-                <span className={styles.statusVal}>Backend systems, agentic tooling</span>
-              </span>
-              <span className={styles.statusRow}>
-                <span className={styles.statusKey}>GRAD</span>
-                <span className={styles.statusVal}>SLIIT · 2027</span>
-              </span>
-              <span className={styles.statusRow}>
-                <span className={styles.statusKey}>LOC</span>
-                <span className={styles.statusVal}>Sri Lanka · UTC+5:30</span>
-              </span>
-            </span>
+          <div className={styles.bottomBar}>
+            <span>{profile.name}, nasrulla.app</span>
+            <a href="#top" className={styles.topLink}>
+              Back to top
+            </a>
           </div>
-        </div>
-
-        <div className={styles.base}>
-          <span className={styles.baseText}>
-            © {new Date().getFullYear()} Nasrulla Unais · Built with Next.js, deployed static.
-          </span>
-          <span className={styles.baseMeta}>
-            <span>v2026.07</span>
-            <span>·</span>
-            <a href="#hero">Back to top ↑</a>
-          </span>
-        </div>
+        </motion.div>
       </div>
     </footer>
   )

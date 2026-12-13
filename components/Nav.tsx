@@ -1,68 +1,175 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { profile } from '@/data/profile'
 import styles from './Nav.module.css'
 
-const navLinks = [
-  { index: '01', label: 'Work', href: '#projects' },
-  { index: '02', label: 'Skills', href: '#skills' },
-  { index: '03', label: 'Open Source', href: '#open-source' },
-  { index: '04', label: 'Contact', href: '#contact' },
+const NAV_ITEMS = [
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'stack', label: 'Stack', href: '#stack' },
+  { id: 'open-source', label: 'Open source', href: '#open-source' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ]
 
-export function Nav() {
+interface NavProps {
+  onOpenCommand: () => void
+}
+
+export function Nav({ onOpenCommand }: NavProps) {
+  const prefersReducedMotion = useReducedMotion()
+  const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState<string>('work')
   const [mobileOpen, setMobileOpen] = useState(false)
-  const toggleMobile = () => setMobileOpen((prev) => !prev)
-  const closeMobile = () => setMobileOpen(false)
+
+  const { scrollYProgress } = useScroll()
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  })
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18)
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48
+      if (nearBottom) {
+        setActiveId('contact')
+        return
+      }
+
+      const offset = window.scrollY + 220
+      let current = 'work'
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id)
+        if (el && el.offsetTop <= offset) {
+          current = item.id
+        }
+      }
+      setActiveId(current)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <nav className={styles.nav}>
-      <div className={styles.inner}>
-        <a href="#hero" className={styles.brand} onClick={closeMobile}>
+    <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}>
+      <motion.div
+        className={styles.progressBar}
+        style={{ scaleX: prefersReducedMotion ? scrollYProgress : progressScale }}
+        aria-hidden="true"
+      />
+
+      <div className={`container ${styles.inner}`}>
+        <a
+          href="#top"
+          className={styles.brand}
+          onClick={() => setMobileOpen(false)}
+        >
           <span className={styles.brandMark} aria-hidden="true" />
-          <span className={styles.brandName}>nasrullaunais</span>
-          <span className={styles.brandSep} aria-hidden="true">/</span>
-          <span className={styles.brandMeta}>portfolio</span>
+          <span className={styles.brandName}>{profile.name}</span>
         </a>
 
-        <ul className={styles.desktopLinks}>
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className={styles.desktopLink}>
-                <span className={styles.desktopLinkIndex}>{link.index}</span>
-                <span>{link.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <nav className={styles.desktopNav} aria-label="Primary navigation">
+          <ul className={styles.navList}>
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeNavPill"
+                        className={styles.activePill}
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className={styles.navLinkText}>{item.label}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
 
-        <button
-          className={`${styles.hamburger} ${mobileOpen ? styles.open : ''}`}
-          onClick={toggleMobile}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-        >
-          <span />
-          <span />
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.commandBtn}
+            onClick={onOpenCommand}
+            aria-label="Open quick search"
+          >
+            <span>Quick jump</span>
+            <kbd className={styles.kbd}>K</kbd>
+          </button>
+
+          <a
+            href={profile.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.resumeLink}
+          >
+            Resume PDF
+          </a>
+
+          <button
+            type="button"
+            className={`${styles.menuButton} ${mobileOpen ? styles.menuButtonOpen : ''}`}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
-      <div className={`${styles.mobileMenu} ${mobileOpen ? styles.open : ''}`}>
-        <ul className={styles.mobileLinks}>
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={closeMobile} className={styles.mobileLink}>
-                <span className={styles.mobileLinkIndex}>{link.index}</span>
-                <span>{link.label}</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className={styles.mobileSheet}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <nav className="container" aria-label="Mobile navigation">
+              <ul className={styles.mobileList}>
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      className={styles.mobileLink}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={profile.cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.mobileResume}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Download CV (PDF)
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   )
 }

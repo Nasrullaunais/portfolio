@@ -1,0 +1,357 @@
+.section {
+  padding: 64px 0 88px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 8px;
+}
+
+.lede {
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.filterBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-sheet);
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.filterButton:hover {
+  color: var(--ink);
+}
+
+.filterButtonActive {
+  color: #ffffff;
+}
+
+.filterPill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--ink);
+  z-index: 0;
+}
+
+.filterLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.filterCount {
+  font-size: 0.75rem;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.flagshipStack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.flagshipCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  --cx: 50%;
+  --cy: 50%;
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.35s var(--ease-expo),
+    transform 0.35s var(--ease-expo);
+}
+
+.flagshipCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--cx) var(--cy), rgba(27, 73, 214, 0.06), transparent 65%);
+  transition: opacity 0.3s ease;
+}
+
+.flagshipCard:hover::before {
+  opacity: 1;
+}
+
+.flagshipCard:hover {
+  border-color: var(--cobalt-line);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-3px);
+}
+
+.flagshipReversed .flagshipVisual {
+  order: 2;
+}
+
+.flagshipVisual {
+  min-width: 0;
+}
+
+.flagshipCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--cobalt-soft);
+  color: var(--cobalt);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.yearTag {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.projectTitle {
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  margin-bottom: 6px;
+}
+
+.projectSubtitle {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.projectSummary {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
+}
+
+.proofList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.proofItem {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.proofItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--cobalt);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.secondaryBlock {
+  margin-top: 52px;
+}
+
+.secondaryHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.secondaryHeading {
+  font-size: 1.4rem;
+}
+
+.secondaryHint {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.secondaryCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sheet);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.32s var(--ease-expo),
+    transform 0.32s var(--ease-expo);
+}
+
+.secondaryCard:hover {
+  border-color: var(--cobalt-line);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-4px);
+}
+
+.secondaryHitbox {
+  text-align: left;
+  width: 100%;
+  padding: 14px 14px 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.secondaryBody {
+  padding: 16px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.secondaryStatus {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.secondaryTitle {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.secondarySummary {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.secondaryFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 20px;
+  border-top: 1px solid var(--rule);
+  background-color: rgba(247, 246, 242, 0.55);
+}
+
+.inspectInline {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.inspectInline:hover {
+  color: var(--cobalt-dark);
+}
+
+.sourceInline {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.sourceInline:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 980px) {
+  .flagshipCard {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .flagshipReversed .flagshipVisual {
+    order: 0;
+  }
+
+  .secondaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 48px 0 68px;
+  }
+
+  .secondaryGrid {
+    grid-template-columns: 1fr;
+  }
+}

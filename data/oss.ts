@@ -2,45 +2,60 @@ export interface OssEntry {
   id: string
   repo: string
   repoUrl: string
+  prUrl?: string
+  prLabel?: string
   title: string
-  ref?: string
-  date: string
-  status: 'merged' | 'open' | 'released'
+  artifact: string
+  period: string
+  status: 'merged' | 'maintainer'
   description: string
 }
 
 export const ossEntries: OssEntry[] = [
   {
+    id: 'wso2-ballerina-auth-ldap',
+    repo: 'ballerina-platform/module-ballerina-auth',
+    repoUrl: 'https://github.com/ballerina-platform/module-ballerina-auth',
+    prUrl: 'https://github.com/ballerina-platform/module-ballerina-auth/pull/1629',
+    prLabel: 'PR #1629',
+    title: 'Escape special characters in LDAP search filters',
+    artifact: 'GetGroups.java, LdapUtils.java',
+    period: 'Nov 2026',
+    status: 'merged',
+    description:
+      'Fixed unescaped LDAP user and group search filters where wildcard usernames matched other users\' groups and trailing backslashes crashed login. Unified RFC 4515 filter escaping across user and group lookups and added OpenLDAP regression tests.',
+  },
+  {
     id: 'hyprland-appsearch',
     repo: 'end-4/dots-hyprland',
     repoUrl: 'https://github.com/end-4/dots-hyprland',
-    title: 'Fix AppSearch.qml deduplication algorithm',
-    ref: 'AppSearch.qml',
-    date: '2025',
+    title: 'Deduplicated launcher search results on Arch Linux',
+    artifact: 'AppSearch.qml',
+    period: '2025',
     status: 'merged',
     description:
-      'Patched the in-app application search deduplication logic that was mis-rendering entries on Arch-based systems after Flatpak discovery.',
+      'Debugged and patched the QML application search logic so desktop entries no longer rendered twice on Arch-based installations.',
   },
   {
     id: 'hyprland-flatpak',
     repo: 'end-4/dots-hyprland',
     repoUrl: 'https://github.com/end-4/dots-hyprland',
-    title: 'Fix Flatpak discovery via XDG_DATA_DIRS',
-    ref: 'xdg-data-dirs.patch',
-    date: '2025',
+    title: 'Fixed Flatpak discovery through XDG_DATA_DIRS',
+    artifact: 'XDG_DATA_DIRS',
+    period: '2025',
     status: 'merged',
     description:
-      'Resolved the path-resolution issue that prevented Flatpak-installed apps from showing up in the launcher on systems with non-standard XDG_DATA_DIRS.',
+      'Corrected application path resolution so Flatpak apps appear natively in the launcher across non-default data directory setups.',
   },
   {
     id: 'prayer-times-lk',
     repo: 'Thanish-Ahmed/prayer-times-lk',
     repoUrl: 'https://github.com/Thanish-Ahmed/prayer-times-lk',
-    title: 'Maintainer · Production Android app',
-    ref: '14+ releases',
-    date: '2025 – ongoing',
-    status: 'released',
+    title: 'Production Android app modernization and maintenance',
+    artifact: 'v5.4.0, 14+ releases',
+    period: '2025 - Present',
+    status: 'maintainer',
     description:
-      'Modernized the legacy Views UI to Material Design 3 + Jetpack Compose, built the WorkManager scheduling layer, and shipped 4 home-screen widgets via Jetpack Glance.',
+      'Migrated legacy Android Views to Material Design 3 and Jetpack Compose, rebuilt background scheduling on WorkManager, and shipped 4 Jetpack Glance home-screen widgets.',
   },
 ]

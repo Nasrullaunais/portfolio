@@ -1,0 +1,57 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { Nav } from './Nav'
+import { Hero } from './Hero'
+import { FactLedger } from './FactLedger'
+import { WorkShowcase } from './WorkShowcase'
+import { Skills } from './Skills'
+import { OpenSource } from './OpenSource'
+import { Footer } from './Footer'
+import { ProjectDrawer } from './ProjectDrawer'
+import { CommandPalette } from './CommandPalette'
+
+export function PortfolioShell() {
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
+  const [commandOpen, setCommandOpen] = useState(false)
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCommandOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  return (
+    <>
+      <div className={`pageShell ${selectedProjectId ? 'pageShellDimmed' : ''}`}>
+        <Nav onOpenCommand={() => setCommandOpen(true)} />
+        <main>
+          <Hero onSelectProject={setSelectedProjectId} />
+          <FactLedger />
+          <WorkShowcase onSelectProject={setSelectedProjectId} />
+          <Skills onSelectProject={setSelectedProjectId} />
+          <OpenSource />
+          <Footer />
+        </main>
+      </div>
+
+      <ProjectDrawer
+        projectId={selectedProjectId}
+        onClose={() => setSelectedProjectId(null)}
+        onSelectProject={setSelectedProjectId}
+      />
+
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onSelectProject={setSelectedProjectId}
+      />
+    </>
+  )
+}
+

@@ -1,40 +1,61 @@
 export interface SkillGroup {
   id: string
   title: string
-  /** First N items are treated as "primary" — marked with a lime dot in the UI. */
-  primaryCount?: number
   items: string[]
+}
+
+export const skillProjectMap: Record<string, string[]> = {
+  Java: ['turftap', 'music-store'],
+  Kotlin: ['prayer-times-lk'],
+  Ballerina: ['study-room-booking'],
+  TypeScript: ['turftap', 'linkLanka', 'prayer-times-gui', 'hospital-management'],
+  JavaScript: ['music-store'],
+  SQL: ['turftap', 'study-room-booking', 'linkLanka'],
+  'Spring Boot': ['turftap', 'music-store'],
+  'Node.js': ['linkLanka'],
+  NestJS: ['linkLanka'],
+  'React Native': ['linkLanka'],
+  'Next.js': ['turftap'],
+  'Jetpack Compose': ['prayer-times-lk'],
+  WebSockets: ['study-room-booking', 'linkLanka'],
+  PostgreSQL: ['turftap', 'linkLanka'],
+  MySQL: ['study-room-booking'],
+  'LLM Integration': ['linkLanka'],
+  Docker: ['turftap', 'study-room-booking'],
+  OpenLDAP: ['study-room-booking'],
+  OpenTelemetry: ['study-room-booking'],
+  'Linux (Arch/Debian)': ['prayer-times-gui'],
 }
 
 export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     title: 'Languages',
-    primaryCount: 2,
-    items: ['Java', 'Kotlin', 'TypeScript', 'JavaScript', 'SQL', 'Bash'],
+    items: ['Java', 'Kotlin', 'Ballerina', 'TypeScript', 'JavaScript', 'SQL', 'Bash'],
   },
   {
     id: 'frameworks',
     title: 'Frameworks',
-    primaryCount: 2,
-    items: ['Spring Boot', 'Node.js', 'NestJS', 'React Native', 'Next.js', 'Jetpack Compose'],
+    items: ['Spring Boot', 'Node.js', 'NestJS', 'React Native', 'Next.js', 'Jetpack Compose', 'WebSockets'],
   },
   {
-    id: 'ai-workflows',
-    title: 'AI · Agentic',
-    primaryCount: 2,
-    items: ['Model Context Protocol', 'Claude Code', 'Agentic Workflows', 'LLM Integration'],
-  },
-  {
-    id: 'infra',
-    title: 'Infrastructure',
-    primaryCount: 2,
-    items: ['Docker', 'Linux (Arch/Debian)', 'Git', 'GitHub Actions', 'Nginx'],
+    id: 'cloud',
+    title: 'Cloud infrastructure',
+    items: ['AWS S3', 'AWS EC2', 'AWS IAM', 'AWS SDK'],
   },
   {
     id: 'databases',
     title: 'Databases',
-    primaryCount: 2,
-    items: ['PostgreSQL', 'MongoDB', 'MS SQL Server', 'Redis', 'Room (Android)'],
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'MS SQL Server', 'Redis', 'Room (Android)'],
+  },
+  {
+    id: 'ai-workflows',
+    title: 'AI and agentic workflows',
+    items: ['Model Context Protocol (MCP)', 'Claude Code', 'Agentic Workflows', 'LLM Integration'],
+  },
+  {
+    id: 'infrastructure',
+    title: 'Infrastructure and tooling',
+    items: ['Docker', 'OpenLDAP', 'OpenTelemetry', 'Linux (Arch/Debian)', 'Git', 'GitHub Actions', 'Nginx'],
   },
 ]

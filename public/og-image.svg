@@ -1,40 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="g" cx="50%" cy="0%" r="80%">
-      <stop offset="0%" stop-color="#d4ff4f" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0e0d0b" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="r" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0%" stop-color="#d4ff4f"/>
-      <stop offset="100%" stop-color="#d4ff4f"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#0e0d0b"/>
-  <rect width="1200" height="630" fill="url(#g)"/>
-
-  <!-- Left accent block -->
-  <rect x="80" y="80" width="14" height="14" fill="#d4ff4f"/>
-
-  <!-- Eyebrow -->
-  <text x="80" y="160" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="18" font-weight="500" fill="#a8d638" letter-spacing="3">NASRULLA UNAIS · PORTFOLIO</text>
-
-  <!-- Name -->
-  <text x="80" y="280" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="92" font-weight="800" fill="#f5f1e8" letter-spacing="-3">Nasrulla</text>
-  <text x="80" y="380" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="92" font-weight="800" fill="#f5f1e8" letter-spacing="-3">Unais</text>
-
-  <!-- Lime underline -->
-  <rect x="80" y="396" width="350" height="6" fill="url(#r)" rx="3"/>
-
-  <!-- Subtitle -->
-  <text x="80" y="460" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="22" font-weight="400" fill="#b8b2a5">Backend systems · Android · Agentic tooling</text>
-
-  <!-- Stats row -->
-  <line x1="80" y1="520" x2="1120" y2="520" stroke="#2a2723" stroke-width="1"/>
-
-  <text x="80" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">14+ RELEASES</text>
-  <text x="290" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">3 MERGED PRs</text>
-  <text x="460" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">SLIIT · 2027</text>
-  <text x="660" y="560" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14" font-weight="500" fill="#797264">nasrullaunais.dev</text>
-
-  <text x="1120" y="600" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" fill="#797264" text-anchor="end">nasrullaunais@gmail.com</text>
+  <rect width="1200" height="630" fill="#F7F6F2"/>
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#FFFFFF" stroke="#DDDAD2" stroke-width="2"/>
+  <rect x="112" y="116" width="44" height="6" rx="3" fill="#1B49D6"/>
+  <text x="112" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#525866">Software Engineering Undergraduate, SLIIT</text>
+  <text x="112" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="96" font-weight="800" fill="#12151C" letter-spacing="-3">Nasrulla Unais</text>
+  <text x="112" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="400" fill="#525866">Full-stack web systems, Android apps, and AI workflows.</text>
+  <line x1="112" y1="432" x2="1088" y2="432" stroke="#DDDAD2" stroke-width="1.5"/>
+  <text x="112" y="492" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#12151C">14+ Android releases</text>
+  <text x="410" y="492" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#12151C">3.92 / 4.00 GPA</text>
+  <text x="648" y="492" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#12151C">3 merged upstream PRs</text>
+  <text x="1088" y="492" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#1B49D6" text-anchor="end">nasrulla.app</text>
 </svg>
