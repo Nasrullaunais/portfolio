@@ -35,48 +35,57 @@ export function Hero({ onSelectProject }: HeroProps) {
 
       <div className={`container ${styles.layout}`}>
         <div className={styles.copyColumn}>
-          <motion.div
-            className={styles.identityRow}
+          <motion.p
+            className={styles.contextLine}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: EASE }}
           >
-            <div className={styles.avatarFrame}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={profile.photoUrl}
-                alt={`${profile.name} portrait`}
-                className={styles.avatarImg}
-              />
-            </div>
-            <div className={styles.identityMeta}>
-              <span className={styles.identityRole}>{profile.role}</span>
-              <span className={styles.identityLocation}>{profile.location}</span>
-            </div>
-          </motion.div>
+            <span>{profile.role}</span>
+            <span className={styles.contextDivider} aria-hidden="true" />
+            <span>{profile.location}</span>
+          </motion.p>
 
-          <h1 className={styles.title}>
-            <span className={styles.lineMask}>
-              <motion.span
-                className={styles.lineInner}
-                initial={prefersReducedMotion ? false : { y: '104%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-              >
-                Nasrulla
-              </motion.span>
-            </span>
-            <span className={styles.lineMask}>
-              <motion.span
-                className={styles.lineInner}
-                initial={prefersReducedMotion ? false : { y: '104%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.72, ease: EASE, delay: 0.14 }}
-              >
-                Unais
-              </motion.span>
-            </span>
-          </h1>
+          <div className={styles.titleLockup}>
+            <motion.div
+              className={styles.portraitWrap}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.62, ease: EASE, delay: 0.06 }}
+            >
+              <div className={styles.portraitFrame}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={profile.photoUrl}
+                  alt={`${profile.name} portrait`}
+                  className={styles.portraitImg}
+                />
+              </div>
+            </motion.div>
+
+            <h1 className={styles.title}>
+              <span className={styles.lineMask}>
+                <motion.span
+                  className={styles.lineInner}
+                  initial={prefersReducedMotion ? false : { y: '104%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
+                >
+                  Nasrulla
+                </motion.span>
+              </span>
+              <span className={styles.lineMask}>
+                <motion.span
+                  className={styles.lineInner}
+                  initial={prefersReducedMotion ? false : { y: '104%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.72, ease: EASE, delay: 0.14 }}
+                >
+                  Unais
+                </motion.span>
+              </span>
+            </h1>
+          </div>
 
           <motion.p
             className={styles.headline}

@@ -109,8 +109,8 @@ export function Skills({ onSelectProject }: SkillsProps) {
           </div>
 
           <aside className={styles.educationColumn}>
-            <div className={styles.gpaBanner}>
-              <div className={styles.portraitFrame}>
+            <div className={styles.profileCard}>
+              <div className={styles.portraitStage}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={profile.photoUrl}
@@ -118,12 +118,14 @@ export function Skills({ onSelectProject }: SkillsProps) {
                   className={styles.portraitImg}
                   loading="lazy"
                 />
+                <span className={styles.portraitBadge}>{profile.location}</span>
               </div>
-              <div className={styles.gpaCopy}>
-                <span className={styles.gpaValue}>3.92 / 4.00</span>
-                <span className={styles.gpaTitle}>Cumulative GPA, Dean&apos;s List</span>
-                <span className={styles.gpaSub}>High Distinction at SLIIT</span>
-                <span className={styles.gpaLocation}>{profile.location}</span>
+              <div className={styles.gpaStrip}>
+                <div className={styles.gpaHead}>
+                  <span className={styles.gpaValue}>3.92 / 4.00</span>
+                  <span className={styles.gpaPill}>Dean&apos;s List</span>
+                </div>
+                <span className={styles.gpaTitle}>Cumulative GPA, High Distinction at SLIIT</span>
               </div>
             </div>
 

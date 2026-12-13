@@ -45,71 +45,122 @@
   align-items: flex-start;
 }
 
-.identityRow {
+.contextLine {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
 }
 
-.avatarFrame {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  overflow: hidden;
-  padding: 2px;
+.contextDivider {
+  width: 22px;
+  height: 1px;
+  background-color: var(--rule-strong);
+}
+
+.titleLockup {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.portraitWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.portraitWrap::after {
+  content: '';
+  position: absolute;
+  inset: 6px -5px -6px 7px;
+  border-radius: 20px;
+  border: 1.5px solid var(--cobalt-line);
+  background-color: var(--cobalt-soft);
+  z-index: 0;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.portraitFrame {
+  position: relative;
+  z-index: 1;
+  width: 92px;
+  height: 114px;
+  border-radius: 20px;
+  padding: 4px;
   background-color: var(--surface);
   border: 1px solid var(--rule-strong);
-  box-shadow: 0 8px 20px rgba(18, 21, 28, 0.11);
-  flex-shrink: 0;
+  box-shadow: 0 14px 32px rgba(18, 21, 28, 0.14);
+  overflow: hidden;
   transition:
-    transform 0.28s var(--ease-expo),
-    border-color 0.22s ease,
-    box-shadow 0.28s var(--ease-expo);
+    transform 0.35s var(--ease-expo),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-expo);
 }
 
-.identityRow:hover .avatarFrame {
-  transform: translateY(-1px) scale(1.03);
+.portraitWrap:hover .portraitFrame {
+  transform: translate(-2px, -3px);
   border-color: var(--cobalt-line);
-  box-shadow: 0 12px 26px rgba(27, 73, 214, 0.16);
+  box-shadow: 0 20px 40px rgba(27, 73, 214, 0.18);
 }
 
-.avatarImg {
+.portraitWrap:hover::after {
+  transform: translate(2px, 3px);
+}
+
+.portraitImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  border-radius: 13px;
+  object-position: center 20%;
+  border-radius: 15px;
   display: block;
 }
 
-.identityMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.identityRole {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.25;
-}
-
-.identityLocation {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-  line-height: 1.25;
-}
-
 .title {
-  font-size: clamp(3.35rem, 6.4vw, 5.25rem);
+  font-size: clamp(2.8rem, 5.8vw, 4.9rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.94;
   color: var(--ink);
-  margin-bottom: 24px;
+}
+
+@media (max-width: 520px) {
+  .contextLine {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .contextDivider {
+    display: none;
+  }
+
+  .titleLockup {
+    gap: 16px;
+  }
+
+  .portraitFrame {
+    width: 78px;
+    height: 98px;
+    border-radius: 17px;
+  }
+
+  .portraitWrap::after {
+    border-radius: 17px;
+  }
+
+  .portraitImg {
+    border-radius: 12px;
+  }
+
+  .title {
+    font-size: clamp(2.55rem, 11vw, 3.2rem);
+  }
 }
 
 .lineMask {
