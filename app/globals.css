@@ -127,6 +127,17 @@ code {
   transform: scale(0.985);
 }
 
+.mainStage {
+  position: relative;
+  isolation: isolate;
+}
+
+.mainStage > section,
+.mainStage > footer {
+  position: relative;
+  z-index: 1;
+}
+
 .btn {
   position: relative;
   display: inline-flex;

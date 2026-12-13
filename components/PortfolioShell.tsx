@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Nav } from './Nav'
 import { Hero } from './Hero'
 import { FactLedger } from './FactLedger'
@@ -10,8 +10,10 @@ import { OpenSource } from './OpenSource'
 import { Footer } from './Footer'
 import { ProjectDrawer } from './ProjectDrawer'
 import { CommandPalette } from './CommandPalette'
+import { ScrollTrace } from './ScrollTrace'
 
 export function PortfolioShell() {
+  const mainRef = useRef<HTMLElement>(null)
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [commandOpen, setCommandOpen] = useState(false)
 
@@ -30,7 +32,8 @@ export function PortfolioShell() {
     <>
       <div className={`pageShell ${selectedProjectId ? 'pageShellDimmed' : ''}`}>
         <Nav onOpenCommand={() => setCommandOpen(true)} />
-        <main>
+        <main ref={mainRef} className="mainStage">
+          <ScrollTrace containerRef={mainRef} />
           <Hero onSelectProject={setSelectedProjectId} />
           <FactLedger />
           <WorkShowcase onSelectProject={setSelectedProjectId} />

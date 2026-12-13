@@ -26,7 +26,7 @@ export function Skills({ onSelectProject }: SkillsProps) {
   return (
     <section id="stack" className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
+        <div className={styles.header} data-trace="stack-header">
           <h2 className={styles.heading}>Technical stack and background</h2>
           <p className={styles.lede}>
             Tools I build and ship with across backend services, Android apps, cloud setup, and AI workflows. Select any highlighted skill to jump to the projects that use it.
@@ -34,7 +34,7 @@ export function Skills({ onSelectProject }: SkillsProps) {
         </div>
 
         <div className={styles.grid}>
-          <div className={styles.stackColumn}>
+          <div className={styles.stackColumn} data-trace="stack-col">
             <AnimatePresence mode="wait">
               {selectedSkill && matchedProjects.length > 0 && (
                 <motion.div
@@ -108,7 +108,7 @@ export function Skills({ onSelectProject }: SkillsProps) {
             </div>
           </div>
 
-          <aside className={styles.educationColumn}>
+          <aside className={styles.educationColumn} data-trace="edu-col">
             <div className={styles.profileCard}>
               <div className={styles.portraitStage}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

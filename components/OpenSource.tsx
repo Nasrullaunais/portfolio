@@ -50,7 +50,7 @@ export function OpenSource() {
   return (
     <section id="open-source" className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
+        <div className={styles.header} data-trace="oss-header">
           <div>
             <h2 className={styles.heading}>Open source contributions</h2>
             <p className={styles.lede}>
@@ -67,7 +67,7 @@ export function OpenSource() {
           </a>
         </div>
 
-        <div className={styles.ledger}>
+        <div className={styles.ledger} data-trace="oss-ledger">
           {ossEntries.map((entry, idx) => {
             const isOpen = expandedId === entry.id
             const patch = PATCH_CONTEXT[entry.id]
@@ -75,6 +75,7 @@ export function OpenSource() {
             return (
               <motion.article
                 key={entry.id}
+                data-trace="oss-row"
                 className={`${styles.row} ${isOpen ? styles.rowOpen : ''}`}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}

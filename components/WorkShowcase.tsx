@@ -45,6 +45,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
       <motion.article
         key={project.id}
         layout
+        data-trace="flagship"
         className={`${styles.flagshipCard} ${isReversed ? styles.flagshipReversed : ''}`}
         onPointerMove={handleCardPointerMove}
         initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
@@ -108,7 +109,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
   return (
     <section id="work" className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
+        <div className={styles.header} data-trace="work-header">
           <div>
             <h2 className={styles.heading}>Selected work</h2>
             <p className={styles.lede}>
@@ -154,7 +155,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
         </AnimatePresence>
 
         {secondaryList.length > 0 && (
-          <div className={styles.secondaryBlock}>
+          <div className={styles.secondaryBlock} data-trace="secondary">
             <div className={styles.secondaryHeader}>
               <h3 className={styles.secondaryHeading}>More shipped builds</h3>
               <span className={styles.secondaryHint}>Select a card to inspect media and architecture</span>

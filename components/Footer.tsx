@@ -42,6 +42,7 @@ export function Footer() {
       <div className="container">
         <motion.div
           className={styles.studioCard}
+          data-trace="contact-card"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}

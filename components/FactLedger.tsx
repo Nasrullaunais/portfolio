@@ -10,7 +10,7 @@ export function FactLedger() {
   return (
     <section className={styles.section} aria-label="Key milestones">
       <div className="container">
-        <div className={styles.ledger}>
+        <div className={styles.ledger} data-trace="ledger">
           {profileFacts.map((fact, idx) => (
             <motion.div
               key={fact.label}
