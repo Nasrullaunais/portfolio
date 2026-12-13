@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { education } from '@/data/profile'
+import { education, profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { skillGroups, skillProjectMap } from '@/data/skills'
 import styles from './Skills.module.css'
@@ -110,9 +110,21 @@ export function Skills({ onSelectProject }: SkillsProps) {
 
           <aside className={styles.educationColumn}>
             <div className={styles.gpaBanner}>
-              <span className={styles.gpaValue}>3.92 / 4.00</span>
-              <span className={styles.gpaTitle}>Cumulative GPA, Dean&apos;s List</span>
-              <span className={styles.gpaSub}>High Distinction at SLIIT</span>
+              <div className={styles.portraitFrame}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={profile.photoUrl}
+                  alt={`${profile.name} portrait`}
+                  className={styles.portraitImg}
+                  loading="lazy"
+                />
+              </div>
+              <div className={styles.gpaCopy}>
+                <span className={styles.gpaValue}>3.92 / 4.00</span>
+                <span className={styles.gpaTitle}>Cumulative GPA, Dean&apos;s List</span>
+                <span className={styles.gpaSub}>High Distinction at SLIIT</span>
+                <span className={styles.gpaLocation}>{profile.location}</span>
+              </div>
             </div>
 
             <div className={styles.eduList}>

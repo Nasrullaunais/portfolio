@@ -170,30 +170,57 @@
 }
 
 .gpaBanner {
-  padding: 24px;
+  padding: 20px;
   border-radius: var(--radius-lg);
   background-color: var(--ink);
   color: #f7f6f2;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
   background-image:
     linear-gradient(to right, rgba(155, 181, 255, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(155, 181, 255, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
+.portraitFrame {
+  width: 106px;
+  height: 128px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #1b202c;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.portraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.gpaCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .gpaValue {
   font-family: var(--font-display), sans-serif;
-  font-size: 2.2rem;
+  font-size: 2.05rem;
   font-weight: 800;
   letter-spacing: -0.04em;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
+  line-height: 1.05;
 }
 
 .gpaTitle {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: #9bb5ff;
 }
@@ -201,6 +228,12 @@
 .gpaSub {
   font-size: 0.84rem;
   color: #c5cbd8;
+}
+
+.gpaLocation {
+  font-size: 0.78rem;
+  color: #8f98ab;
+  margin-top: 2px;
 }
 
 .eduList {
@@ -273,5 +306,20 @@
 
   .groupGrid {
     grid-template-columns: 1fr;
+  }
+
+  .gpaBanner {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .portraitFrame {
+    width: 88px;
+    height: 108px;
+  }
+
+  .gpaValue {
+    font-size: 1.75rem;
   }
 }

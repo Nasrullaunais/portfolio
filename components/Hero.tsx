@@ -35,16 +35,25 @@ export function Hero({ onSelectProject }: HeroProps) {
 
       <div className={`container ${styles.layout}`}>
         <div className={styles.copyColumn}>
-          <motion.p
-            className={styles.contextLine}
+          <motion.div
+            className={styles.identityRow}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: EASE }}
           >
-            <span>{profile.role}</span>
-            <span className={styles.contextDivider} aria-hidden="true" />
-            <span>{profile.location}</span>
-          </motion.p>
+            <div className={styles.avatarFrame}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={profile.photoUrl}
+                alt={`${profile.name} portrait`}
+                className={styles.avatarImg}
+              />
+            </div>
+            <div className={styles.identityMeta}>
+              <span className={styles.identityRole}>{profile.role}</span>
+              <span className={styles.identityLocation}>{profile.location}</span>
+            </div>
+          </motion.div>
 
           <h1 className={styles.title}>
             <span className={styles.lineMask}>

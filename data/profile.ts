@@ -17,11 +17,12 @@ export const profile = {
   role: 'Software Engineering Undergraduate',
   headline: 'Full-stack web systems, Android apps, and AI workflows built for daily use.',
   bio: 'Software Engineering student at SLIIT with a 3.92 GPA. I build multi-tenant backends in Spring Boot and Ballerina, ship upstream fixes to WSO2 and Linux open-source projects, and maintain an Android app with 14+ releases.',
-  location: 'Malabe, Sri Lanka',
+  location: 'Colombo, Sri Lanka',
   timezone: 'UTC+5:30',
   domain: 'https://nasrulla.app',
   email: 'nasrullaunais@gmail.com',
   cvUrl: '/cv.pdf',
+  photoUrl: '/media/profile/nasrulla.webp',
   links: {
     github: 'https://github.com/Nasrullaunais',
     linkedin: 'https://linkedin.com/in/nasrulla-unais',
